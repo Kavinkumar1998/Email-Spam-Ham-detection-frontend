@@ -163,9 +163,7 @@ export function App() {
             <div className="notice-body">
               <AlertTriangle size={16} aria-hidden="true" style={{ flex: 'none', marginBlockStart: '0.15rem' }} />
               <p>
-                Backend not reachable at <code>127.0.0.1:8000</code>. Start FastAPI in{' '}
-                <code>Email Spam Detection Backend</code> with{' '}
-                <code>uvicorn src.api.app:app --reload</code>.
+                Backend not reachable at this moment.
               </p>
             </div>
             <button type="button" className="btn btn--sm" onClick={() => void checkBackend()}>
