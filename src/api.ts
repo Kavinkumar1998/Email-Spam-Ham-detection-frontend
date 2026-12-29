@@ -9,17 +9,22 @@ import type {
 } from './types';
 
 // Uses Vite's /api dev proxy by default; override with VITE_API_BASE_URL for direct deployment.
-export const API_BASE = "https://email-spam-ham-detection-backend.onrender.com"
+const DEFAULT_API_BASE = import.meta.env.DEV
+  ? '/api'
+  : 'https://email-spam-ham-detection-backend.onrender.com';
+export const API_BASE = (import.meta.env.VITE_API_BASE_URL || DEFAULT_API_BASE).replace(/\/+$/, '');
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   let response: Response;
   try {
+    const headers = new Headers(init?.headers);
+    if (init?.body != null && !headers.has('Content-Type')) {
+      headers.set('Content-Type', 'application/json');
+    }
+
     response = await fetch(`${API_BASE}${path}`, {
       ...init,
-      headers: {
-        'Content-Type': 'application/json',
-        ...(init?.headers ?? {}),
-      },
+      headers,
     });
   } catch {
     throw new Error(
