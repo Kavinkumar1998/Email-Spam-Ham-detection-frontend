@@ -9,7 +9,7 @@ import type {
 } from './types';
 
 // Uses Vite's /api dev proxy by default; override with VITE_API_BASE_URL for direct deployment.
-export const API_BASE = "https://email-spam-ham-detection-backend.onrender.com/"
+export const API_BASE = "https://email-spam-ham-detection-backend.onrender.com"
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   let response: Response;
